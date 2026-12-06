@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!-- XgenCloud store redesign v1 (sylix-style monochrome theme).
+     Drop-in replacement: keeps every element ID and flow that app.js expects.
+     Pair with the new style.css. app.js and music.js stay as they are. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/xgencloud-shop-redesign/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<meta name="description" content="XgenCloud - Minecraft servers, VPS, bot and web hosting on fast, reliable infrastructure. Browse plans and order in minutes.">
+<title>XgenCloud™ | Premium Hosting Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="xgencloud-mark.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+<div id="announcement-bar" class="announcement-bar" hidden>
+  <span class="announcement-tag">NEWS</span>
+  <div class="announcement-track"><span id="announcement-text"></span><span id="announcement-copy" aria-hidden="true"></span></div>
+</div>
+
+<header class="nav">
+  <button class="hamburger" id="menu-open" aria-label="Open navigation menu" aria-controls="drawer" aria-expanded="false"><span></span><span></span><span></span></button>
+  <a class="brand" href="./"><img id="nav-logo" alt="XgenCloud logo" hidden><span class="brand-text">XGEN<b>CLOUD</b><i>™</i></span></a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="./#categories">Products</a>
+    <a href="./#features">Why us</a>
+    <a href="./#faq">FAQ</a>
+    <a class="discord-cta" href="https://discord.gg/kBHUk8FcB" target="_blank" rel="noreferrer">Discord</a>
+  </nav>
+  <button class="cart-button" id="cart-open">Cart <span id="cart-count">0</span></button>
+</header>
+
+<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Site navigation" hidden>
+  <div class="drawer-head"><span class="brand"><span class="brand-text">XGEN<b>CLOUD</b><i>™</i></span></span><button class="drawer-close" id="menu-close" aria-label="Close menu">×</button></div>
+  <nav class="drawer-nav">
+    <a class="drawer-link" href="./" data-nav>Home</a>
+    <a class="drawer-link" href="./#features" data-nav>Why us</a>
+    <a class="drawer-link" href="./#faq" data-nav>FAQ</a>
+    <button class="drawer-link drawer-toggle" id="drawer-cat-toggle" aria-expanded="false">Categories <span class="chev">▾</span></button>
+    <div class="drawer-cats" id="drawer-cats"></div>
+    <a class="drawer-link drawer-discord discord-cta" id="drawer-discord" href="https://discord.gg/kBHUk8FcB" target="_blank" rel="noreferrer">Discord <small>Join Server ↗</small></a>
+  </nav>
+</aside>
+
+<main>
+<div id="view-home">
+
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">XGEN CLOUD™ HOSTING</p>
+        <h1 class="hero-title">XGEN<br>CLOUD</h1>
+        <p class="hero-sub">Powerful hosting. Deployed in minutes.</p>
+        <p class="lead">Minecraft servers, VPS, Discord bots and web hosting on fast, reliable infrastructure — pick a plan and go live today.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#categories">View hosting plans <span>→</span></a>
+          <a class="btn ghost discord-cta" href="https://discord.gg/kBHUk8FcB" target="_blank" rel="noreferrer">Join Discord</a>
+        </div>
+        <div class="hero-facts">
+          <span>Plans from ₹5/mo</span><i></i><span>UPI payments</span><i></i><span>Servers in India</span><i></i><span>Support on Discord</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img class="hero-mark" src="xgencloud-mark.png" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="categories">
+    <div class="section-head">
+      <p class="eyebrow">HIGH PERFORMANCE INFRASTRUCTURE</p>
+      <h2>Our products.</h2>
+      <p>Pick a category and choose the plan that fits. Affordable plans, real hardware, no surprises.</p>
+    </div>
+    <div class="cat-grid" id="category-cards">
+      <p class="shop-empty" id="shop-loading">Loading hosting plans…</p>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="section-head">
+      <p class="eyebrow">FEATURES</p>
+      <h2>Why choose us.</h2>
+      <p>Fast hardware, honest pricing and support that actually answers.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card">
+        <p class="f-tag">COMPUTE</p>
+        <h3>Fast hardware</h3>
+        <p>High-clock CPUs and NVMe storage on every node, tuned for game servers, bots and busy websites.</p>
+      </article>
+      <article class="feature-card">
+        <p class="f-tag">DEFENSE</p>
+        <h3>DDoS protection</h3>
+        <p>Protected network on our hosting plans, so your community stays online when it matters.</p>
+      </article>
+      <article class="feature-card">
+        <p class="f-tag">SETUP</p>
+        <h3>Deployed in minutes</h3>
+        <p>Pick a plan, pay by UPI, and your server is set up right after payment confirmation.</p>
+      </article>
+      <article class="feature-card">
+        <p class="f-tag">LOCATION</p>
+        <h3>Servers in India</h3>
+        <p>Low ping for Indian players and communities, on our own node hardware.</p>
+      </article>
+      <article class="feature-card">
+        <p class="f-tag">SUPPORT</p>
+        <h3>Real people, on Discord</h3>
+        <p>Orders, payment confirmation and help all run through tickets in our Discord server.</p>
+      </article>
+      <article class="feature-card">
+        <p class="f-tag">PRICING</p>
+        <h3>Transparent &amp; affordable</h3>
+        <p>Plans start at ₹5/month. The price you see on the plan is the price you pay.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="section-head">
+      <p class="eyebrow">CLEAR THE AIR</p>
+      <h2>Questions, answered.</h2>
+      <p>Anything else, our team is one Discord ticket away.</p>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>How do I order a server?</summary>
+        <p>Pick a plan, add it to your cart and check out with your contact details. You get a purchase prompt, pay by UPI, then submit the prompt in a Buy Item ticket on our Discord. That's it.</p>
+      </details>
+      <details>
+        <summary>How do I pay?</summary>
+        <p>By UPI. At checkout you get a QR code to scan with any UPI app, and a verification code for our admins to confirm your payment.</p>
+      </details>
+      <details>
+        <summary>How quickly do I get my server?</summary>
+        <p>Setup starts as soon as your payment is confirmed in your Discord ticket. Most orders are live within minutes of confirmation.</p>
+      </details>
+      <details>
+        <summary>Where are your servers located?</summary>
+        <p>Our node is in India, which keeps ping low for Indian players and audiences.</p>
+      </details>
+      <details>
+        <summary>Can I upgrade my plan later?</summary>
+        <p>Yes. Open a ticket on Discord and we will move you to a bigger plan.</p>
+      </details>
+      <details>
+        <summary>Are there free plans?</summary>
+        <p>We run invite rewards and giveaways in our Discord server. Join to see what's active right now.</p>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<section class="section" id="view-category" hidden>
+  <p class="crumb"><a href="./#categories">← All hosting categories</a></p>
+  <div id="category-detail"><p class="shop-empty">Loading plans…</p></div>
+</section>
+
+<section class="support section" id="discord-section">
+  <p class="eyebrow">NEED A HAND?</p>
+  <h2>Join our Discord.</h2>
+  <p>For orders, payment confirmation or any help, open a ticket in our Discord server.</p>
+  <a class="btn primary discord-cta" href="https://discord.gg/kBHUk8FcB" target="_blank" rel="noreferrer">Join Our Discord ↗</a>
+</section>
+</main>
+
+<footer>
+  <div class="brand"><img id="footer-logo" alt="XgenCloud logo" hidden><span class="brand-text">XGEN<b>CLOUD</b><i>™</i></span></div>
+  <p>XgenCloud™ Hosting Store</p>
+  <a class="footer-discord discord-cta" href="https://discord.gg/kBHUk8FcB" target="_blank" rel="noreferrer">Discord Community ↗</a>
+  <p class="version">V4.1.5</p>
+  <p class="footer-credit">Made by HzardExecx!</p>
+</footer>
+
+<div class="overlay" id="cart-modal"><div class="modal wide"><button class="x" data-close="cart-modal">×</button><p class="eyebrow">YOUR SELECTION</p><h2>Shopping cart</h2><div id="cart-items"><p class="muted">Your cart is empty. Choose a hosting plan to get started.</p></div><div class="coupon-row"><input id="coupon-input" maxlength="6" placeholder="Coupon code"><button class="btn ghost" id="apply-coupon">Apply</button></div><p id="coupon-message" class="message"></p><div class="total-row"><span>Subtotal</span><b id="subtotal">₹0</b></div><div class="total-row"><span>Discount</span><b id="discount">-₹0</b></div><div class="total-row grand"><span>Total</span><b id="total">₹0</b></div><button class="btn primary full" id="checkout-start" disabled>Continue to checkout</button></div></div>
+
+<div class="overlay" id="checkout-modal"><div class="modal"><button class="x" data-close="checkout-modal">×</button><p class="eyebrow">ALMOST THERE</p><h2>Checkout details</h2><p class="muted">No account needed - just your contact details.</p><form id="checkout-form"><label>Full name<input name="name" required maxlength="80" placeholder="Your name"></label><label>Game / server username (optional)<input name="username" maxlength="32" placeholder="Optional"></label><label>Location<input name="location" required maxlength="120" placeholder="City, state"></label><label>Phone number<input name="phone" required type="tel" placeholder="+91 00000 00000"></label><label>Email address<input name="email" required type="email" placeholder="you@example.com"></label><button class="btn primary full">Generate purchase prompt</button></form></div></div>
+
+<div class="overlay" id="prompt-modal"><div class="modal"><button class="x" data-close="prompt-modal">×</button><p class="eyebrow">ORDER CREATED</p><h2>Your purchase prompt</h2><p class="muted">Copy this prompt, pay using the QR code, then submit it in a Buy Item ticket on Discord.</p><pre id="purchase-prompt"></pre><button class="btn ghost full" id="copy-prompt">Copy prompt</button><button class="btn primary full" id="already-copy">I HAVE COPIED IT</button></div></div>
+
+<div class="overlay" id="discord-modal"><div class="modal center"><button class="x" data-close="discord-modal">×</button><div class="big-icon">✓</div><h2>One last step!</h2><p>Please join our Discord server and create a ticket in the <b>Buy Item</b> category. Submit your copied purchase prompt in that ticket to complete your purchase.</p><a class="btn primary full discord-cta" href="https://discord.gg/kBHUk8FcB" target="_blank" rel="noreferrer">Join XgenCloud Discord ↗</a><button class="btn ghost full" id="show-payment">Continue to payment</button></div></div>
+
+<div class="overlay" id="payment-modal"><div class="modal"><button class="x" data-close="payment-modal">×</button><p class="eyebrow">SECURE MANUAL PAYMENT</p><h2>Pay for your order</h2><p class="muted">Scan the QR code with your UPI app. Confirm the amount shown in your order before paying.</p><img class="payment-qr" id="payment-qr-img" src="https://shop.xgencloud.bond/media/payment-qr" alt="XgenCloud payment QR code"><p id="upi-line" class="message"></p><div class="total-row grand"><span>Amount to pay</span><b id="payment-total">₹0</b></div><p class="muted tiny">After paying, press the button below. A unique code will be created for admin verification. This does not automatically confirm receipt of funds.</p><button class="btn primary full" id="paid-button">I HAVE PAID — GENERATE CODE</button><div id="code-result" class="code-result" hidden></div></div></div>
+
+<div id="maintenance-screen" class="maint" role="alertdialog" aria-modal="true" aria-labelledby="maint-title" aria-describedby="maint-message" hidden>
+  <div class="maint-card">
+    <p class="maint-eyebrow">XGEN CLOUD™ • HOSTING STORE</p>
+    <h1 id="maint-title">MAINTENANCE</h1>
+    <div class="maint-bar"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="maint-reason"><span>REASON</span><p id="maint-message"></p></div>
+    <p class="maint-note">The shop is temporarily closed. Orders are paused.</p>
+    <a class="btn primary maint-discord discord-cta" href="https://discord.gg/kBHUk8FcB" target="_blank" rel="noreferrer">Join our Discord ↗</a>
+    <p class="maint-footer">XgenCloud™ Hosting</p>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script>
+// Scroll reveal: sections, cards and accordions fade in as they enter view.
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
+  const tag=root=>{(root||document).querySelectorAll('.section-head,.feature-card,.faq-list details,.cat-card,.product-card,.cat-head,.sub-block').forEach(el=>{el.classList.add('reveal');io.observe(el)})};
+  tag();
+  new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches&&n.matches('.cat-card,.product-card')){n.classList.add('reveal');io.observe(n)}if(n.querySelectorAll)tag(n)}}))})
+    .observe(document.body,{childList:true,subtree:true});
+  // Safety net: never leave content hidden if the observer misses a beat.
+  setTimeout(()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>el.classList.add('in')),1500);
+})();
+</script>
+<script src="shim.js"></script>
+<script src="app.js"></script>
+<script src="music.js" defer></script>
+</body>
+</html>
