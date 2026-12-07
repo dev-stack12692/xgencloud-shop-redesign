@@ -27,7 +27,12 @@
 <div id="boot" role="status" aria-label="Loading XgenCloud">
   <div class="boot-panel top"></div><div class="boot-panel btm"></div>
   <div class="boot-core">
-    <div id="boot-scene-wrap"></div>
+    <div id="boot-scene-wrap"><svg class="boot-x" viewBox="140 100 800 880" aria-hidden="true">
+      <defs><clipPath id="xclip"><polygon points="183,127 437,263 917,948 597,768"/><polygon points="905,127 653,262 168,953 497,768 556,706"/></clipPath></defs>
+      <g class="bx b1"><polygon class="bfill" points="183,127 437,263 917,948 597,768"/><polygon class="bline" pathLength="1" points="183,127 437,263 917,948 597,768"/></g>
+      <g class="bx b2"><polygon class="bfill front" paint-order="stroke" points="905,127 653,262 168,953 497,768 556,706"/><polygon class="bline" pathLength="1" points="905,127 653,262 168,953 497,768 556,706"/></g>
+      <g clip-path="url(#xclip)"><polygon class="shine" points="140,100 215,100 95,980 20,980"/></g>
+    </svg></div>
     <p class="boot-brand">XGEN<b>CLOUD</b><i>™</i></p>
     <div class="boot-bar"><i id="boot-fill"></i></div>
     <div class="boot-meta"><span id="boot-msg">INITIALIZING NODES</span><span id="boot-pct">0%</span></div>
@@ -66,7 +71,6 @@ return{
 }})();
 (function(){
 const R=document.documentElement,boot=document.getElementById('boot');if(!boot)return;
-document.getElementById('boot-scene-wrap').innerHTML=XG3D.boot();
 const fill=document.getElementById('boot-fill'),pct=document.getElementById('boot-pct'),msg=document.getElementById('boot-msg');
 const msgs=['INITIALIZING NODES','PROVISIONING STORAGE','SECURING NETWORK','SYNCING PLANS','READY'];
 let seen=false;try{seen=sessionStorage.getItem('xg-boot')==='1';sessionStorage.setItem('xg-boot','1')}catch(e){}

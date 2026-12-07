@@ -801,6 +801,23 @@ html.booting{overflow:hidden}
 @keyframes floorPulse{50%{opacity:.5}}
 #boot .boot-bar i{transition:box-shadow .3s}
 @keyframes drop{from{top:-90%;opacity:0}to{top:50%;opacity:1}}
+
+/* ---------- v10: X logo loader (flat colors, no gradients) ---------- */
+.boot-x{display:block;width:150px;height:auto;margin:0 auto 6px;overflow:visible;animation:xGlow 2.2s ease-in-out 1.5s infinite}
+.boot-x .bfill{fill:#e6e8ee;opacity:0}
+.boot-x .bfill.front{stroke:#000;stroke-width:24;stroke-linejoin:miter}
+.boot-x .bline{fill:none;stroke:#fff;stroke-width:5;stroke-dasharray:1;stroke-dashoffset:1;animation:xDraw 1s cubic-bezier(.6,0,.2,1) forwards,xFade .4s ease 1s forwards}
+.boot-x .b2 .bline{animation-delay:.25s,1.25s}
+.boot-x .b1 .bfill{animation:xIn1 .9s cubic-bezier(.2,.9,.2,1) .7s forwards}
+.boot-x .b2 .bfill{animation:xIn2 .9s cubic-bezier(.2,.9,.2,1) .95s forwards}
+.boot-x .shine{fill:#fff;opacity:0;animation:xShine 2.4s ease-in-out 1.9s infinite}
+@keyframes xDraw{to{stroke-dashoffset:0}}
+@keyframes xFade{to{opacity:0}}
+@keyframes xIn1{from{opacity:0;transform:translate(-70px,-60px)}to{opacity:1;transform:none}}
+@keyframes xIn2{from{opacity:0;transform:translate(-60px,70px)}to{opacity:1;transform:none}}
+@keyframes xShine{0%{opacity:0;transform:translateX(0)}15%{opacity:.5}60%{opacity:.5}80%,100%{opacity:0;transform:translateX(900px)}}
+@keyframes xGlow{0%,100%{filter:drop-shadow(0 0 4px rgba(255,255,255,.18))}50%{filter:drop-shadow(0 0 20px rgba(255,255,255,.55))}}
+.boot-brand{margin-top:14px}
 /* ---------- hero entrance, ticker ---------- */
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .js .hero-copy>*,.js .hero-art{opacity:0}
