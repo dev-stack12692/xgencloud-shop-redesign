@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<!-- XgenCloud store redesign v2 DEPLOY (sylixcloud.com structure, monochrome theme).
+<!-- XgenCloud store — redesign v12 "premium" (reference direction: sylixcloud.com structure).
      Drop-in replacement: keeps every element ID and flow that app.js expects.
-     Pair with the new style.css. music.js stays as it is. -->
+     Pair with style.css. music.js and shim.js stay as they are. -->
 <html lang="en">
 <head>
 <base href="/xgencloud-shop-redesign/">
@@ -9,21 +9,21 @@
 <script>(function(){var R=document.documentElement;R.classList.add('js','booting');setTimeout(function(){var b=document.getElementById('boot');if(b)b.remove();R.classList.remove('booting');R.classList.add('ready')},9000)})()</script>
 <noscript><style>#boot{display:none!important}</style></noscript>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="XgenCloud - Minecraft servers, VPS, Discord bots and web hosting. Plans from Rs5/mo, UPI QR checkout, support on Discord.">
-<meta property="og:title" content="XgenCloud | Premium Hosting Store">
-<meta property="og:description" content="Minecraft servers, VPS, Discord bots and web hosting. Plans from Rs5/mo.">
+<title>XgenCloud™ | Premium Hosting Store</title>
+<meta name="description" content="XgenCloud — Minecraft servers, Linux VPS, Discord bot hosting and web hosting. Plans from ₹5/mo, UPI checkout, support on Discord.">
+<meta property="og:title" content="XgenCloud™ | Premium Hosting Store">
+<meta property="og:description" content="Minecraft servers, VPS, Discord bots and web hosting. Honest monthly prices, UPI checkout, support on Discord.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="xgencloud-mark.png">
-<meta name="theme-color" content="#08090d">
-<meta name="description" content="XgenCloud - Minecraft servers, VPS, bot and web hosting on fast, reliable infrastructure. Browse plans and order in minutes.">
-<title>XgenCloud™ | Premium Hosting Store</title>
+<meta name="theme-color" content="#07080a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="xgencloud-mark.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
+
 <div id="boot" role="status" aria-label="Loading XgenCloud">
   <div class="boot-panel top"></div><div class="boot-panel btm"></div>
   <div class="boot-core">
@@ -92,15 +92,16 @@ requestAnimationFrame(frame);
 })();
 </script>
 
+<div id="progress" aria-hidden="true"></div>
+
 <div id="announcement-bar" class="announcement-bar" hidden>
-  <span class="announcement-tag">NEWS</span>
+  <span class="announcement-tag">LIVE</span>
   <div class="announcement-track"><span id="announcement-text"></span><span id="announcement-copy" aria-hidden="true"></span></div>
 </div>
 
-<div id="progress"></div>
 <header class="nav">
   <button class="hamburger" id="menu-open" aria-label="Open navigation menu" aria-controls="drawer" aria-expanded="false"><span></span><span></span><span></span></button>
-  <a class="brand" href="./"><img id="nav-logo" alt="XgenCloud logo" hidden><span class="brand-text">XGEN<b>CLOUD</b><i>™</i></span></a>
+  <a class="brand" href="./"><span class="brand-text">XGEN<b>CLOUD</b><i>™</i></span></a>
   <nav class="nav-links" aria-label="Primary">
     <a href="./#categories">Products</a>
     <a href="./#features">Why us</a>
@@ -115,11 +116,12 @@ requestAnimationFrame(frame);
   <div class="drawer-head"><span class="brand"><span class="brand-text">XGEN<b>CLOUD</b><i>™</i></span></span><button class="drawer-close" id="menu-close" aria-label="Close menu">×</button></div>
   <nav class="drawer-nav">
     <a class="drawer-link" href="./" data-nav>Home</a>
+    <a class="drawer-link" href="./#categories" data-nav>Products</a>
     <a class="drawer-link" href="./#features" data-nav>Why us</a>
     <a class="drawer-link" href="./#faq" data-nav>FAQ</a>
     <button class="drawer-link drawer-toggle" id="drawer-cat-toggle" aria-expanded="false">Categories <span class="chev">▾</span></button>
     <div class="drawer-cats" id="drawer-cats"></div>
-    <a class="drawer-link drawer-discord discord-cta" id="drawer-discord" href="https://discord.gg/kBHUk8FcB" target="_blank" rel="noreferrer">Discord <small>Join Server ↗</small></a>
+    <a class="drawer-link drawer-discord discord-cta" id="drawer-discord" href="https://discord.gg/kBHUk8FcB" target="_blank" rel="noreferrer">Discord <small>Join server ↗</small></a>
   </nav>
 </aside>
 
@@ -128,33 +130,37 @@ requestAnimationFrame(frame);
 
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
-    <div class="hero-grid-overlay" aria-hidden="true"></div>
     <canvas class="fx" id="hero-fx" aria-hidden="true"></canvas>
     <div class="hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow">XGEN CLOUD™ HOSTING</p>
-        <h1 class="hero-title">XGEN<br>CLOUD</h1>
-        <p class="hero-sub">Powerful hosting. Deployed in minutes.</p>
-        <p class="lead">Minecraft servers, VPS, Discord bots and web hosting on fast, reliable infrastructure — pick a plan and go live today.</p>
+        <p class="eyebrow"><i class="dot"></i>XgenCloud™ hosting store</p>
+        <h1 class="hero-title">Real infrastructure.<br><em>Honest</em> prices.</h1>
+        <p class="lead">Minecraft servers, Linux VPS, Discord bot hosting and web hosting. From <b data-min>₹5</b> a month, paid by UPI, supported by people on Discord.</p>
         <div class="hero-actions">
-          <a class="btn primary" href="#categories">View hosting plans <span>→</span></a>
+          <a class="btn primary" href="#categories">Browse plans <span aria-hidden="true">→</span></a>
           <a class="btn ghost discord-cta" href="https://discord.gg/kBHUk8FcB" target="_blank" rel="noreferrer">Join Discord</a>
         </div>
-        <div class="hero-facts">
-          <span>Plans from ₹5/mo</span><i></i><span>UPI payments</span><i></i><span>Support on Discord</span>
-        </div>
+        <ul class="hero-facts"><li>UPI QR checkout</li><li>No account needed</li><li>Setup via Discord ticket</li></ul>
       </div>
       <div class="hero-art" id="hero-art" aria-hidden="true"></div>
     </div>
+    <div class="stats" aria-label="Store facts">
+      <div class="stat"><b data-plans>33</b><span>plans listed</span></div>
+      <div class="stat"><b data-cats>4</b><span>services</span></div>
+      <div class="stat"><b data-min>₹5</b><span>starting price</span></div>
+      <div class="stat"><b>UPI</b><span>how you pay</span></div>
+    </div>
   </section>
 
-  <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>MINECRAFT HOSTING</span><span>VPS SERVERS</span><span>DISCORD BOT HOSTING</span><span>WEB HOSTING</span><span>UPI QR CHECKOUT</span><span>SUPPORT ON DISCORD</span><span>MINECRAFT HOSTING</span><span>VPS SERVERS</span><span>DISCORD BOT HOSTING</span><span>WEB HOSTING</span><span>UPI QR CHECKOUT</span><span>SUPPORT ON DISCORD</span></div></div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>MINECRAFT HOSTING</span><span>VPS SERVERS</span><span>DISCORD BOT HOSTING</span><span>WEB HOSTING</span><span>UPI QR CHECKOUT</span><span>DISCORD SUPPORT</span><span>MINECRAFT HOSTING</span><span>VPS SERVERS</span><span>DISCORD BOT HOSTING</span><span>WEB HOSTING</span><span>UPI QR CHECKOUT</span><span>DISCORD SUPPORT</span></div></div>
 
   <section class="section" id="categories">
-    <div class="section-head center">
-      <p class="eyebrow">HIGH PERFORMANCE INFRASTRUCTURE</p>
-      <h2 class="display">OUR PRODUCTS.</h2>
-      <p>Get started with affordable plans, honest pricing and plans that grow with you.</p>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><i class="dot"></i>01 — What we sell</p>
+        <h2 class="display">Pick a service.</h2>
+      </div>
+      <p class="sub">Every plan lists its RAM, CPU and disk up front. Prices are monthly, in rupees, and the plan you click is the plan you pay for.</p>
     </div>
     <div class="cat-grid" id="category-cards">
       <p class="shop-empty" id="shop-loading">Loading hosting plans…</p>
@@ -162,72 +168,107 @@ requestAnimationFrame(frame);
   </section>
 
   <section class="section" id="std">
-    <div class="section-head center"><p class="eyebrow">WHAT YOU GET</p><h2 class="display">EVERYTHING<br>YOU NEED.</h2><p>The basics every plan is built around.</p></div>
-    <div class="std-grid"><article class="std-card reveal"><span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg></span><h3>Pick your resources</h3><p>Choose RAM, CPU and storage from the plan you select.</p></article><article class="std-card reveal"><span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9l3 3-3 3m5 0h4"/></svg></span><h3>Panel access</h3><p>Manage your service from the browser where the plan includes it.</p></article><article class="std-card reveal"><span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></span><h3>Upgrade any time</h3><p>Ask on Discord and the team moves you to a bigger plan.</p></article><article class="std-card reveal"><span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v10H9l-5 4z"/></svg></span><h3>Discord support</h3><p>Orders and help run through tickets in our server.</p></article></div>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><i class="dot"></i>02 — What you get</p>
+        <h2 class="display">The basics,<br>in every plan.</h2>
+      </div>
+      <p class="sub">No tiers hiding the essentials. These come with the cheapest plan on the store.</p>
+    </div>
+    <div class="std-grid">
+      <article class="std-card"><span class="num">01</span><h3>Resources you can read</h3><p>RAM, CPU share and disk are printed on every plan card, so you compare specs instead of marketing words.</p></article>
+      <article class="std-card"><span class="num">02</span><h3>Panel access</h3><p>Game and VPS services are managed from the browser panel. Web hosting ships with a control panel, PHP and MySQL.</p></article>
+      <article class="std-card"><span class="num">03</span><h3>Upgrade when you outgrow it</h3><p>Open a ticket on Discord and the team moves you to a bigger plan. Nothing is locked to a contract.</p></article>
+      <article class="std-card"><span class="num">04</span><h3>A real person on Discord</h3><p>Orders, payment confirmation and support all run through tickets in our server, not a bot loop.</p></article>
+    </div>
   </section>
 
   <section class="section" id="how">
-    <div class="section-head center"><p class="eyebrow">HOW IT WORKS</p><h2 class="display">LIVE IN<br>4 STEPS.</h2></div>
-    <div class="steps"><article class="step reveal"><h3>Choose a plan</h3><p>Browse Minecraft, VPS, bot or web hosting and add a plan to your cart.</p></article><article class="step reveal"><h3>Check out</h3><p>Fill in your details and get a purchase prompt.</p></article><article class="step reveal"><h3>Pay by UPI</h3><p>Scan the QR code with any UPI app.</p></article><article class="step reveal"><h3>Get set up</h3><p>Submit the prompt in a Discord Buy Item ticket. Setup starts once payment is confirmed.</p></article></div>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><i class="dot"></i>03 — How ordering works</p>
+        <h2 class="display">Four steps,<br>no account.</h2>
+      </div>
+      <p class="sub">The store takes your order, UPI takes the payment, and a ticket on Discord gets the service delivered.</p>
+    </div>
+    <div class="steps">
+      <article class="step"><span class="num">01</span><h3>Choose a plan</h3><p>Browse Minecraft, VPS, bot or web hosting and add the plan to your cart.</p></article>
+      <article class="step"><span class="num">02</span><h3>Check out</h3><p>Name, phone, email, location. No account, no password to remember.</p></article>
+      <article class="step"><span class="num">03</span><h3>Pay by UPI</h3><p>Scan the QR code with any UPI app and pay the exact amount on the order.</p></article>
+      <article class="step"><span class="num">04</span><h3>Get set up</h3><p>Drop your purchase prompt in a Buy Item ticket. Setup starts once payment is confirmed.</p></article>
+    </div>
   </section>
 
   <section class="section" id="compare">
-    <div class="section-head center"><p class="eyebrow">SERVICES</p><h2 class="display">COMPARE<br>SERVICES.</h2><p>Pick the service that fits your project.</p></div>
-    <div class="cmp reveal"><table>
-      <thead><tr><th>SERVICE</th><th>BEST FOR</th><th>STARTS AT</th><th>MANAGE VIA</th></tr></thead>
-      <tbody>
-        <tr><td>Minecraft</td><td>Game servers for friends and communities</td><td>₹20/mo</td><td>Discord tickets</td></tr>
-        <tr><td>VPS</td><td>Full root access, Docker, custom setups</td><td>See plans</td><td>Root access</td></tr>
-        <tr><td>Discord bots</td><td>Keeping a bot online around the clock</td><td>₹5/mo</td><td>Discord tickets</td></tr>
-        <tr><td>Web hosting</td><td>Sites with PHP, MySQL and free SSL</td><td>See plans</td><td>Control panel</td></tr>
-      </tbody></table></div>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><i class="dot"></i>04 — Compare</p>
+        <h2 class="display">Which service<br>do you need?</h2>
+      </div>
+      <p class="sub">Four products, four different jobs. The starting prices below are read live from the store catalogue.</p>
+    </div>
+    <div class="cmp">
+      <table>
+        <thead><tr><th>Service</th><th>Best for</th><th>Starts at</th><th>Managed via</th></tr></thead>
+        <tbody>
+          <tr><td>Minecraft</td><td>Game servers for friends and communities</td><td data-min-cat="CAT-MC">—</td><td>Discord tickets</td></tr>
+          <tr><td>VPS</td><td>Root access, Docker, custom stacks</td><td data-min-cat="CAT-VPS">—</td><td>Root + panel</td></tr>
+          <tr><td>Discord bots</td><td>Keeping a bot online around the clock</td><td data-min-cat="CAT-BOT">—</td><td>Discord tickets</td></tr>
+          <tr><td>Web hosting</td><td>PHP sites with MySQL and free SSL</td><td data-min-cat="CAT-WEB">—</td><td>Control panel</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section class="section" id="features">
-    <div class="section-head center">
-      <p class="eyebrow">FEATURES</p>
-      <h2 class="display">WHY CHOOSE US.</h2>
-      <p>Honest pricing, easy UPI checkout and support that actually answers.</p>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><i class="dot"></i>05 — Why us</p>
+        <h2 class="display">Why people stay.</h2>
+      </div>
+      <p class="sub">Small enough that the owner answers your ticket. Big enough to run game servers, bots and sites for a community.</p>
     </div>
     <div class="why-grid">
       <article class="why-cell">
-        <div class="why-top"><span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg></span><span class="why-tag">PRICING</span></div>
-        <h3>Plans from ₹5/mo</h3>
-        <p>Bot hosting starts at ₹5 and Minecraft at ₹20. The price you see on the plan is the price you pay.</p>
+        <div class="why-top"><span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg></span><span class="why-tag">PRICING</span></div>
+        <h3>Prices from ₹5</h3>
+        <p>Bot hosting starts at <b data-min-cat="CAT-BOT">₹5</b> and Minecraft at <b data-min-cat="CAT-MC">₹20</b>. The number on the plan is the number you pay.</p>
       </article>
       <article class="why-cell">
-        <div class="why-top"><span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span class="why-tag">PAYMENTS</span></div>
-        <h3>UPI QR checkout</h3>
-        <p>Scan the QR with any UPI app and pay directly. No cards, no accounts, no extra fees at checkout.</p>
+        <div class="why-top"><span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span class="why-tag">PAYMENTS</span></div>
+        <h3>UPI, nothing else</h3>
+        <p>Scan the QR with any UPI app. No cards, no subscriptions on file, no checkout fees added on top.</p>
       </article>
       <article class="why-cell">
-        <div class="why-top"><span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 16 0"/><rect x="2" y="12" width="4" height="7" rx="1.5"/><rect x="18" y="12" width="4" height="7" rx="1.5"/><path d="M20 19a3 3 0 0 1-3 3h-3"/></svg></span><span class="why-tag">SUPPORT</span></div>
-        <h3>Real help on Discord</h3>
-        <p>Orders, payment confirmation and support all run through tickets in our Discord server.</p>
+        <div class="why-top"><span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 16 0"/><rect x="2" y="12" width="4" height="7" rx="1.5"/><rect x="18" y="12" width="4" height="7" rx="1.5"/><path d="M20 19a3 3 0 0 1-3 3h-3"/></svg></span><span class="why-tag">SUPPORT</span></div>
+        <h3>Support that answers</h3>
+        <p>Tickets are handled by the people who run the nodes, on the same Discord server you buy from.</p>
       </article>
       <article class="why-cell">
-        <div class="why-top"><span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z"/></svg></span><span class="why-tag">SETUP</span></div>
-        <h3>Ordered in minutes</h3>
-        <p>Pick a plan, check out, pay by UPI and submit your purchase prompt. Setup starts once your payment is confirmed.</p>
+        <div class="why-top"><span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z"/></svg></span><span class="why-tag">SETUP</span></div>
+        <h3>Set up the same day</h3>
+        <p>Checkout takes a minute. Once your UPI payment is confirmed in the ticket, provisioning starts.</p>
       </article>
       <article class="why-cell">
-        <div class="why-top"><span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><circle cx="7.5" cy="7.5" r=".8" fill="currentColor"/><circle cx="7.5" cy="16.5" r=".8" fill="currentColor"/></svg></span><span class="why-tag">RANGE</span></div>
-        <h3>30+ plans, 4 services</h3>
-        <p>Minecraft, VPS, Discord bots and web hosting. Start small and move up to a bigger plan any time.</p>
+        <div class="why-top"><span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><circle cx="7.5" cy="7.5" r=".8" fill="currentColor"/><circle cx="7.5" cy="16.5" r=".8" fill="currentColor"/></svg></span><span class="why-tag">RANGE</span></div>
+        <h3><b data-plans>33</b> plans, <b data-cats>4</b> services</h3>
+        <p>From a ₹5 bot slot to a 40 GB VPS. Start small and move up the same catalogue when you need more.</p>
       </article>
       <article class="why-cell">
-        <div class="why-top"><span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 7v13M12 7s-1.5-4-4-4-2.5 4 0 4h4zM12 7s1.5-4 4-4 2.5 4 0 4h-4z"/></svg></span><span class="why-tag">REWARDS</span></div>
+        <div class="why-top"><span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 7v13M12 7s-1.5-4-4-4-2.5 4 0 4h4zM12 7s1.5-4 4-4 2.5 4 0 4h-4z"/></svg></span><span class="why-tag">REWARDS</span></div>
         <h3>Invite rewards</h3>
-        <p>Active invite rewards and giveaways run in our Discord server. Join to see what's live right now.</p>
+        <p>Invite rewards and giveaways run inside the Discord server. What is live right now is posted there.</p>
       </article>
     </div>
   </section>
 
   <section class="section" id="faq">
     <div class="section-head">
-      <p class="eyebrow">CLEAR THE AIR</p>
-      <h2 class="display">QUESTIONS,<br>ANSWERED.</h2>
-      <p>Anything else, our team is one Discord ticket away.</p>
+      <div>
+        <p class="eyebrow"><i class="dot"></i>06 — FAQ</p>
+        <h2 class="display">Questions,<br>answered.</h2>
+      </div>
+      <p class="sub">Anything not covered here is one Discord ticket away, or an email to support@xgencloud.bond.</p>
     </div>
     <div class="faq-list">
       <details>
@@ -258,36 +299,41 @@ requestAnimationFrame(frame);
   </section>
 
   <section class="section community" id="community">
-    <div class="section-head center">
-      <p class="eyebrow">COMMUNITY</p>
-      <h2 class="display">BUILT AROUND<br>DISCORD.</h2>
-      <p>Everything runs through our Discord server — orders, support, invite rewards and giveaways. That's where the community lives.</p>
-    </div>
-    <div class="community-card reveal">
-      <p class="community-big">JOIN DISCORD FOR INVITE REWARDS</p>
-      <a class="btn primary discord-cta" href="https://discord.gg/kBHUk8FcB" target="_blank" rel="noreferrer">Join the server ↗</a>
+    <div class="community-card">
+      <div>
+        <p class="eyebrow"><i class="dot"></i>07 — Community</p>
+        <p class="community-big">The shop runs on Discord.</p>
+        <p class="community-sub">Orders, payment confirmation, support, invite rewards and giveaways all happen in one server. That is where the community lives.</p>
+      </div>
+      <a class="btn primary discord-cta" href="https://discord.gg/kBHUk8FcB" target="_blank" rel="noreferrer">Join the server <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
   <section class="section" id="founders">
-    <div class="section-head center">
-      <p class="eyebrow">THE TEAM</p>
-      <h2 class="display">MEET THE<br>FOUNDERS.</h2>
-      <p>The people behind XgenCloud. Reach either of us directly on Discord.</p>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><i class="dot"></i>08 — Who runs it</p>
+        <h2 class="display">Two founders,<br>both reachable.</h2>
+      </div>
+      <p class="sub">Message either of us directly on Discord. No support portal in between.</p>
     </div>
     <div class="founders">
-    <article class="founder-card">
-      <div class="f-avatar"><span class="avatar"><b>S</b><img src="founder-swapnendu.jpg" alt="Swapnendu" loading="lazy" onerror="this.remove()"></span></div>
-      <h3>Swapnendu</h3><p class="f-role">FOUNDER</p>
-      <div class="f-id"><span>ID 1540941726351622208</span><button type="button" data-copy="1540941726351622208">Copy</button></div>
-      <a class="btn primary full" href="https://discord.com/users/1540941726351622208" target="_blank" rel="noreferrer">Message on Discord ↗</a>
-    </article>
-    <article class="founder-card two">
-      <div class="f-avatar"><span class="avatar"><b>S</b><img src="founder-soham.jpg" alt="Soham" loading="lazy" onerror="this.remove()"></span></div>
-      <h3>Soham</h3><p class="f-role">FOUNDER</p>
-      <div class="f-id"><span>ID 1527339061776351254</span><button type="button" data-copy="1527339061776351254">Copy</button></div>
-      <a class="btn primary full" href="https://discord.com/users/1527339061776351254" target="_blank" rel="noreferrer">Message on Discord ↗</a>
-    </article>
+      <article class="founder-card">
+        <div class="f-avatar"><span class="avatar"><b>S</b><img src="founder-swapnendu.jpg" alt="Swapnendu" loading="lazy" onerror="this.remove()"></span></div>
+        <div class="f-body">
+          <h3>Swapnendu</h3><p class="f-role">Founder</p>
+          <div class="f-id"><span>1540941726351622208</span><button type="button" data-copy="1540941726351622208">Copy ID</button></div>
+        </div>
+        <a class="btn ghost full" href="https://discord.com/users/1540941726351622208" target="_blank" rel="noreferrer">Message on Discord <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="founder-card">
+        <div class="f-avatar"><span class="avatar"><b>S</b><img src="founder-soham.jpg" alt="Soham" loading="lazy" onerror="this.remove()"></span></div>
+        <div class="f-body">
+          <h3>Soham</h3><p class="f-role">Founder</p>
+          <div class="f-id"><span>1527339061776351254</span><button type="button" data-copy="1527339061776351254">Copy ID</button></div>
+        </div>
+        <a class="btn ghost full" href="https://discord.com/users/1527339061776351254" target="_blank" rel="noreferrer">Message on Discord <span aria-hidden="true">↗</span></a>
+      </article>
     </div>
   </section>
 
@@ -298,80 +344,59 @@ requestAnimationFrame(frame);
   <div id="category-detail"><p class="shop-empty">Loading plans…</p></div>
 </section>
 
-<section class="support section" id="discord-section">
-  <p class="eyebrow">ORDERS &amp; SUPPORT</p>
-  <h2 class="display">WE LOVE TO HELP YOU.<br>SERIOUSLY.</h2>
-  <p>For orders, payment confirmation or any help, open a ticket in our Discord server.</p>
-  <div class="support-actions">
-    <a class="btn primary discord-cta" href="https://discord.gg/kBHUk8FcB" target="_blank" rel="noreferrer">Join Discord Support</a>
-    <a class="btn ghost" href="./#categories">Browse plans</a>
-  </div>
-  <p class="support-mail">Email us: <a href="mailto:support@xgencloud.bond">support@xgencloud.bond</a></p>
-  <div class="support-stats">
-    <span>Plans from ₹5/mo</span><span>UPI QR payments</span><span>Invite rewards</span>
-  </div>
-</section>
 </main>
 
-<footer>
-  <div class="footer-wm" aria-hidden="true">XGEN</div>
-  <div class="footer-cta reveal">
-    <p class="eyebrow">INSTANT ORDERING</p>
-    <h2 class="display">Start your Minecraft server today!</h2>
-    <p class="footer-price"><span>NOW ONLY</span> ₹20/mo<small>*</small></p>
-    <a class="btn primary" href="category/CAT-MC">GET STARTED</a>
-    <p class="footer-note">*Budget Plan 1 pricing</p>
-  </div>
+<footer class="footer">
   <div class="footer-cols">
     <div class="footer-brand">
-      <div class="brand"><img id="footer-logo" alt="XgenCloud logo" hidden><span class="brand-text">XGEN<b>CLOUD</b><i>™</i></span></div>
-      <p>Minecraft servers, VPS, Discord bots and web hosting at honest prices. Built for gamers, developers and communities.</p>
+      <div class="brand"><span class="brand-text">XGEN<b>CLOUD</b><i>™</i></span></div>
+      <p>Minecraft servers, Linux VPS, Discord bot hosting and web hosting at honest monthly prices. Built for gamers, developers and small communities.</p>
       <div class="foot-status"><i></i><span id="foot-status">Shop online · orders open</span></div>
     </div>
     <div class="footer-col">
-      <p class="footer-head">SERVICES</p>
-      <a href="category/CAT-MC">Minecraft Hosting</a>
-      <a href="category/CAT-VPS">VPS Hosting</a>
-      <a href="category/CAT-BOT">Bot Hosting</a>
-      <a href="category/CAT-WEB">Web Hosting</a>
-      <a href="./#categories">Browse All Plans</a>
+      <p class="footer-head">Services</p>
+      <a href="category/CAT-MC">Minecraft hosting</a>
+      <a href="category/CAT-VPS">VPS hosting</a>
+      <a href="category/CAT-BOT">Bot hosting</a>
+      <a href="category/CAT-WEB">Web hosting</a>
+      <a href="./#categories">All plans</a>
     </div>
     <div class="footer-col">
-      <p class="footer-head">COMPANY &amp; SUPPORT</p>
+      <p class="footer-head">Company</p>
       <a href="./#founders">Founders</a>
-      <a class="discord-cta" href="https://discord.gg/kBHUk8FcB" target="_blank" rel="noreferrer">Discord server</a>
-      <a class="mail" href="mailto:support@xgencloud.bond"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>support@xgencloud.bond</a>
-      <a href="./#faq">FAQ</a>
       <a href="./#features">Why choose us</a>
+      <a href="./#faq">FAQ</a>
+      <a class="discord-cta" href="https://discord.gg/kBHUk8FcB" target="_blank" rel="noreferrer">Discord server</a>
+      <a class="mail" href="mailto:support@xgencloud.bond">support@xgencloud.bond</a>
     </div>
   </div>
   <div class="footer-base">
-    <p>Copyright © 2026 XgenCloud™. All rights reserved.</p>
-    <p class="footer-credit">V4.1.5 · Made by HzardExecx!</p>
+    <p>© 2026 XgenCloud™. All rights reserved.</p>
+    <p class="footer-credit">Store v4.1.5 · built by HzardExecx</p>
   </div>
 </footer>
 
-<button id="to-top" aria-label="Back to top">↑ Back to top</button>
+<button id="to-top" aria-label="Back to top">↑<span>Top</span></button>
 
-<div class="overlay" id="cart-modal"><div class="modal wide"><button class="x" data-close="cart-modal">×</button><p class="eyebrow">YOUR SELECTION</p><h2>Shopping cart</h2><div id="cart-items"><p class="muted">Your cart is empty. Choose a hosting plan to get started.</p></div><div class="coupon-row"><input id="coupon-input" maxlength="6" placeholder="Coupon code"><button class="btn ghost" id="apply-coupon">Apply</button></div><p id="coupon-message" class="message"></p><div class="total-row"><span>Subtotal</span><b id="subtotal">₹0</b></div><div class="total-row"><span>Discount</span><b id="discount">-₹0</b></div><div class="total-row grand"><span>Total</span><b id="total">₹0</b></div><button class="btn primary full" id="checkout-start" disabled>Continue to checkout</button></div></div>
+<div class="overlay" id="cart-modal"><div class="modal wide"><button class="x" data-close="cart-modal" aria-label="Close">×</button><p class="eyebrow">Your selection</p><h2>Shopping cart</h2><div id="cart-items"><p class="muted">Your cart is empty. Choose a hosting plan to get started.</p></div><div class="coupon-row"><input id="coupon-input" maxlength="6" placeholder="Coupon code" aria-label="Coupon code"><button class="btn ghost" id="apply-coupon">Apply</button></div><p id="coupon-message" class="message"></p><div class="total-row"><span>Subtotal</span><b id="subtotal">₹0</b></div><div class="total-row"><span>Discount</span><b id="discount">-₹0</b></div><div class="total-row grand"><span>Total</span><b id="total">₹0</b></div><button class="btn primary full" id="checkout-start" disabled>Continue to checkout</button></div></div>
 
-<div class="overlay" id="checkout-modal"><div class="modal"><button class="x" data-close="checkout-modal">×</button><p class="eyebrow">ALMOST THERE</p><h2>Checkout details</h2><p class="muted">No account needed - just your contact details.</p><form id="checkout-form"><label>Full name<input name="name" required maxlength="80" placeholder="Your name"></label><label>Game / server username (optional)<input name="username" maxlength="32" placeholder="Optional"></label><label>Location<input name="location" required maxlength="120" placeholder="City, state"></label><label>Phone number<input name="phone" required type="tel" placeholder="+91 00000 00000"></label><label>Email address<input name="email" required type="email" placeholder="you@example.com"></label><button class="btn primary full">Generate purchase prompt</button></form></div></div>
+<div class="overlay" id="checkout-modal"><div class="modal"><button class="x" data-close="checkout-modal" aria-label="Close">×</button><p class="eyebrow">Almost there</p><h2>Checkout details</h2><p class="muted">No account needed — just your contact details.</p><form id="checkout-form"><label>Full name<input name="name" required maxlength="80" placeholder="Your name"></label><label>Game / server username (optional)<input name="username" maxlength="32" placeholder="Optional"></label><label>Location<input name="location" required maxlength="120" placeholder="City, state"></label><label>Phone number<input name="phone" required type="tel" placeholder="+91 00000 00000"></label><label>Email address<input name="email" required type="email" placeholder="you@example.com"></label><button class="btn primary full">Generate purchase prompt</button></form></div></div>
 
-<div class="overlay" id="prompt-modal"><div class="modal"><button class="x" data-close="prompt-modal">×</button><p class="eyebrow">ORDER CREATED</p><h2>Your purchase prompt</h2><p class="muted">Copy this prompt, pay using the QR code, then submit it in a Buy Item ticket on Discord.</p><pre id="purchase-prompt"></pre><button class="btn ghost full" id="copy-prompt">Copy prompt</button><button class="btn primary full" id="already-copy">I HAVE COPIED IT</button></div></div>
+<div class="overlay" id="prompt-modal"><div class="modal"><button class="x" data-close="prompt-modal" aria-label="Close">×</button><p class="eyebrow">Order created</p><h2>Your purchase prompt</h2><p class="muted">Copy this prompt, pay using the QR code, then submit it in a Buy Item ticket on Discord.</p><pre id="purchase-prompt"></pre><button class="btn ghost full" id="copy-prompt">Copy prompt</button><button class="btn primary full" id="already-copy">I have copied it</button></div></div>
 
-<div class="overlay" id="discord-modal"><div class="modal center"><button class="x" data-close="discord-modal">×</button><div class="big-icon">✓</div><h2>One last step!</h2><p>Please join our Discord server and create a ticket in the <b>Buy Item</b> category. Submit your copied purchase prompt in that ticket to complete your purchase.</p><a class="btn primary full discord-cta" href="https://discord.gg/kBHUk8FcB" target="_blank" rel="noreferrer">Join XgenCloud Discord ↗</a><button class="btn ghost full" id="show-payment">Continue to payment</button></div></div>
+<div class="overlay" id="discord-modal"><div class="modal center"><button class="x" data-close="discord-modal" aria-label="Close">×</button><div class="big-icon">✓</div><h2>One last step</h2><p>Join our Discord server and open a ticket in the <b>Buy Item</b> category. Submit your copied purchase prompt there to finish the order.</p><a class="btn primary full discord-cta" href="https://discord.gg/kBHUk8FcB" target="_blank" rel="noreferrer">Join XgenCloud Discord ↗</a><button class="btn ghost full" id="show-payment">Continue to payment</button></div></div>
 
-<div class="overlay" id="payment-modal"><div class="modal"><button class="x" data-close="payment-modal">×</button><p class="eyebrow">SECURE MANUAL PAYMENT</p><h2>Pay for your order</h2><p class="muted">Scan the QR code with your UPI app. Confirm the amount shown in your order before paying.</p><img class="payment-qr" id="payment-qr-img" src="https://shop.xgencloud.bond/media/payment-qr" alt="XgenCloud payment QR code"><p id="upi-line" class="message"></p><div class="total-row grand"><span>Amount to pay</span><b id="payment-total">₹0</b></div><p class="muted tiny">After paying, press the button below. A unique code will be created for admin verification. This does not automatically confirm receipt of funds.</p><button class="btn primary full" id="paid-button">I HAVE PAID — GENERATE CODE</button><div id="code-result" class="code-result" hidden></div></div></div>
+<div class="overlay" id="payment-modal"><div class="modal"><button class="x" data-close="payment-modal" aria-label="Close">×</button><p class="eyebrow">Manual payment</p><h2>Pay for your order</h2><p class="muted">Scan the QR code with your UPI app. Confirm the amount in your order before paying.</p><img class="payment-qr" id="payment-qr-img" src="https://shop.xgencloud.bond/media/payment-qr" alt="XgenCloud payment QR code"><p id="upi-line" class="message"></p><div class="total-row grand"><span>Amount to pay</span><b id="payment-total">₹0</b></div><p class="muted tiny">After paying, press the button below. A unique code is created for admin verification. It is not proof that funds have cleared.</p><button class="btn primary full" id="paid-button">I have paid — generate code</button><div id="code-result" class="code-result" hidden></div></div></div>
 
 <div id="maintenance-screen" class="maint" role="alertdialog" aria-modal="true" aria-labelledby="maint-title" aria-describedby="maint-message" hidden>
   <div class="maint-card">
-    <p class="maint-eyebrow">XGEN CLOUD™ • HOSTING STORE</p>
-    <h1 id="maint-title">MAINTENANCE</h1>
+    <p class="maint-eyebrow">XgenCloud™ · hosting store</p>
+    <h1 id="maint-title">Maintenance</h1>
     <div class="maint-bar"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="maint-reason"><span>REASON</span><p id="maint-message"></p></div>
+    <div class="maint-reason"><span>Reason</span><p id="maint-message"></p></div>
     <p class="maint-note">The shop is temporarily closed. Orders are paused.</p>
     <a class="btn primary maint-discord discord-cta" href="https://discord.gg/kBHUk8FcB" target="_blank" rel="noreferrer">Join our Discord ↗</a>
-    <p class="maint-footer">XgenCloud™ Hosting</p>
+    <p class="maint-footer">XgenCloud™ hosting</p>
   </div>
 </div>
 
@@ -381,7 +406,7 @@ requestAnimationFrame(frame);
   const R=document.documentElement,reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const ha=document.getElementById('hero-art');if(ha&&window.XG3D)ha.innerHTML=XG3D.hero();
   XG3D.fx(document.getElementById('hero-fx'));
-  const sel='.section-head,.why-cell,.faq-list details,.cat-card,.product-card,.cat-head,.sub-block,.community-card,.footer-cta,.support,.cat-hero,.founder-card';
+  const sel='.section-head,.why-cell,.faq-list details,.cat-card,.product-card,.cat-head,.sub-block,.community-card,.cat-hero,.founder-card,.std-card,.step,.cmp,.stat,.community-card';
   let io=null;
   if('IntersectionObserver' in window)io=new IntersectionObserver(es=>{if(R.classList.contains('booting'))return;es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');t.querySelectorAll('[data-n]').forEach(XG3D.count);setTimeout(()=>{t.style.transitionDelay=''},1200);io.unobserve(t)}})},{threshold:.08});
   const mark=el=>{if(el.classList.contains('reveal'))return;el.classList.add('reveal');const i=el.parentElement?[...el.parentElement.children].indexOf(el):0;el.style.transitionDelay=Math.min(i,8)*70+'ms';if(io)io.observe(el);else el.classList.add('in')};
