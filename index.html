@@ -55,7 +55,7 @@ return{
   if(kind==='vps')n=[0,1,2].map(k=>unit(k,104,24,74,(k-1)*30+16,3)).join('')+box(46,6,46,0,-34,0,'chip')+'<div class="orbit">'+box(10,10,10,78,-30,0,'mini')+box(8,8,8,-74,30,20,'mini')+'</div>';
   else if(kind==='mc')n=cube(64,-14,14,0,'','grass')+cube(38,38,34,22,'','grass')+cube(34,40,-2,22,'','ore')+box(6,24,6,-34,-30,6,'wood')+cube(9,-34,-47,6,'','flame')+box(6,16,6,10,-26,0,'stem')+cube(12,10,-40,0,'','flower')+cube(14,-6,-56,0,'','gem');
   else if(kind==='bot'){const e='<span class="eye"></span><span class="eye"></span>';n=cube(62,0,-14,0,e,'botc')+box(44,32,40,0,30,0,'botbd')+box(12,30,14,-33,28,0,'botbd')+box(12,30,14,33,28,0,'botbd')+box(16,8,22,-11,50,2,'botbd')+box(16,8,22,11,50,2,'botbd')+box(7,22,22,-35,-14,0,'ear')+box(7,22,22,35,-14,0,'ear')+box(5,14,5,0,-52,0,'ant')+cube(11,0,-63,0,'','mini')}
-  else if(kind==='web')n=cube(54,0,26,0,'','globe')+cube(30,-30,-35,0,'','cloud')+cube(38,9,-39,0,'','cloud')+cube(28,43,-34,0,'','cloud')+cube(22,4,-70,0,'','cloud')+'<div class="orbit">'+box(12,12,12,74,0,0,'mini')+box(9,9,9,-74,40,24,'mini')+'</div>';
+  else if(kind==='web')n=box(104,66,10,22,-8,4,'browser')+cube(46,-42,14,0,'','globe')+box(8,8,8,72,36,0,'mini');
   else n=cube(66,0,0,0,'','globe');
   return scene(n)},
  hero(){let n='';for(let k=0;k<4;k++)n+=unit(k,230,46,150,(k-1.5)*54,4);
@@ -319,7 +319,7 @@ requestAnimationFrame(frame);
     </div>
     <div class="founders">
       <article class="founder-card">
-        <div class="f-avatar"><span class="avatar"><b>S</b><img src="founder-swapnendu.jpg" alt="Swapnendu" loading="lazy" onerror="this.remove()"></span></div>
+        <div class="f-avatar"><span class="avatar"><b>S</b></span></div>
         <div class="f-body">
           <h3>Swapnendu</h3><p class="f-role">Founder</p>
           <div class="f-id"><span>1540941726351622208</span><button type="button" data-copy="1540941726351622208">Copy ID</button></div>
@@ -327,7 +327,7 @@ requestAnimationFrame(frame);
         <a class="btn ghost full" href="https://discord.com/users/1540941726351622208" target="_blank" rel="noreferrer">Message on Discord <span aria-hidden="true">↗</span></a>
       </article>
       <article class="founder-card">
-        <div class="f-avatar"><span class="avatar"><b>S</b><img src="founder-soham.jpg" alt="Soham" loading="lazy" onerror="this.remove()"></span></div>
+        <div class="f-avatar"><span class="avatar"><b>S</b></span></div>
         <div class="f-body">
           <h3>Soham</h3><p class="f-role">Founder</p>
           <div class="f-id"><span>1527339061776351254</span><button type="button" data-copy="1527339061776351254">Copy ID</button></div>
@@ -386,7 +386,7 @@ requestAnimationFrame(frame);
 
 <div class="overlay" id="discord-modal"><div class="modal center"><button class="x" data-close="discord-modal" aria-label="Close">×</button><div class="big-icon">✓</div><h2>One last step</h2><p>Join our Discord server and open a ticket in the <b>Buy Item</b> category. Submit your copied purchase prompt there to finish the order.</p><a class="btn primary full discord-cta" href="https://discord.gg/kBHUk8FcB" target="_blank" rel="noreferrer">Join XgenCloud Discord ↗</a><button class="btn ghost full" id="show-payment">Continue to payment</button></div></div>
 
-<div class="overlay" id="payment-modal"><div class="modal"><button class="x" data-close="payment-modal" aria-label="Close">×</button><p class="eyebrow">Manual payment</p><h2>Pay for your order</h2><p class="muted">Scan the QR code with your UPI app. Confirm the amount in your order before paying.</p><img class="payment-qr" id="payment-qr-img" src="https://shop.xgencloud.bond/media/payment-qr" alt="XgenCloud payment QR code"><p id="upi-line" class="message"></p><div class="total-row grand"><span>Amount to pay</span><b id="payment-total">₹0</b></div><p class="muted tiny">After paying, press the button below. A unique code is created for admin verification. It is not proof that funds have cleared.</p><button class="btn primary full" id="paid-button">I have paid — generate code</button><div id="code-result" class="code-result" hidden></div></div></div>
+<div class="overlay" id="payment-modal"><div class="modal"><button class="x" data-close="payment-modal" aria-label="Close">×</button><p class="eyebrow">Manual payment</p><h2>Pay for your order</h2><p class="muted">Scan the QR code with your UPI app. Confirm the amount in your order before paying.</p><img class="payment-qr" id="payment-qr-img" src="https://shop.xgencloud.bond/media/payment-qr" alt="XgenCloud payment QR code" onerror="this.style.display='none'"><p id="upi-line" class="message"></p><div class="total-row grand"><span>Amount to pay</span><b id="payment-total">₹0</b></div><p class="muted tiny">After paying, press the button below. A unique code is created for admin verification. It is not proof that funds have cleared.</p><button class="btn primary full" id="paid-button">I have paid — generate code</button><div id="code-result" class="code-result" hidden></div></div></div>
 
 <div id="maintenance-screen" class="maint" role="alertdialog" aria-modal="true" aria-labelledby="maint-title" aria-describedby="maint-message" hidden>
   <div class="maint-card">
