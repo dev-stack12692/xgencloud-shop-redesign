@@ -335,8 +335,16 @@ p{text-wrap:pretty}
 .eye{width:14%;aspect-ratio:1;border-radius:2px;background:var(--accent);box-shadow:0 0 10px var(--accent);margin:0 9%;animation:blink 4.5s infinite}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 .ant .p{background:#232833}
-.mini .p{background:#e8ebf0;border-color:rgba(0,0,0,.24)}
-.mini .pt{background:#fff}.mini .pr,.mini .pl{background:#aab1bf}
+.mini .p{background:#232b37;border-color:rgba(255,255,255,.2)}
+.mini .pt{background:#2c3542}
+.mini .pr,.mini .pl{background:#1a212b}
+.mini .pf::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent)}
+/* browser window (web hosting) */
+.b3.browser .p{background:#131820;border-color:rgba(255,255,255,.16)}
+.b3.browser .pf{background:#1a212b}
+.b3.browser .pf::before{content:"";position:absolute;left:0;right:0;top:0;height:13px;background:#242c38;border-bottom:1px solid rgba(255,255,255,.14)}
+.b3.browser .pf::after{content:"";position:absolute;left:8px;top:5px;width:4px;height:4px;border-radius:50%;background:var(--accent);box-shadow:7px 0 0 #7d8794,14px 0 0 #7d8794}
+.b3.browser .pt{background:#2b3440}
 .orbit{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;animation:orb 18s linear infinite}
 
 /* ---------- category cards ---------- */
