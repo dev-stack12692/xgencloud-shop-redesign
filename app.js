@@ -43,17 +43,16 @@ function renderDrawerCats(){
 // ---------- Shop rendering ----------
 function defaultPeriod(p){return ["monthly","quarterly","yearly"].find(k=>Number(p.prices[k])>0)||"monthly"}
 let PC=0;
-function productCard(p,tierLabel){const acc=PC++%3;
+function productCard(p,tierLabel){
   const dp=defaultPeriod(p),price=Number(p.prices[dp]);
   const alt=["monthly","quarterly","yearly"].filter(k=>k!==dp&&Number(p.prices[k])>0).map(k=>`${money(p.prices[k])}${PERIOD_SUFFIX[k]}`).join(" · ");
   const out=p.stock===0;
-  const stockLine=p.stock<0?"":out?'<p class="p-stock out">Out of stock</p>':p.stock<=5?`<p class="p-stock">Only ${p.stock} left</p>`:'<p class="p-stock">In stock</p>';
-  const specs=(p.specs||[]).slice(0,5).map(s=>`<li>${esc(s)}</li>`).join("");
-  return `<article class="product-card acc${acc}"><span class="orb"><i></i><i></i></span>
-    ${p.imageUrl?`<img class="p-img" src="${esc(p.imageUrl)}" alt="${esc(p.name)}" loading="lazy">`:'<div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><circle cx="7.5" cy="7.5" r=".8" fill="currentColor"/><circle cx="7.5" cy="16.5" r=".8" fill="currentColor"/></svg></div>'}
-    ${tierLabel?`<p class="p-tier">${esc(tierLabel)}</p>`:""}
-    <h4>${esc(p.name)}</h4>
-    <div class="p-price">${money(price)}<small>${PERIOD_SUFFIX[dp]}</small></div>
+  const stockLine=p.stock<0?"":out?'<p class="p-stock out"><i></i>Out of stock</p>':p.stock<=5?`<p class="p-stock low"><i></i>Only ${p.stock} left</p>`:'<p class="p-stock"><i></i>In stock</p>';
+  const specs=(p.specs||[]).slice(0,6).map(s=>`<li>${esc(s)}</li>`).join("");
+  const num=Number(price).toLocaleString("en-IN");
+  return `<article class="product-card">
+    <div class="p-head">${tierLabel?`<p class="p-tier">${esc(tierLabel)}</p>`:""}<h4>${esc(p.name)}</h4></div>
+    <div class="p-price"><span class="p-cur">₹</span><b>${num}</b><small>${PERIOD_SUFFIX[dp]}</small></div>
     <p class="p-alt">${alt?esc(alt):"&nbsp;"}</p>
     ${p.description?`<p class="p-desc">${esc(p.description)}</p>`:""}
     ${specs?`<ul class="p-specs">${specs}</ul>`:""}
@@ -80,8 +79,21 @@ function renderHome(){
     const prods=Object.values(products).filter(p=>p.categoryId===c.id||subs.some(s=>s.id===p.categoryId||s.id===p.subcategoryId));
     const prices=prods.flatMap(p=>["monthly","quarterly","yearly"].map(k=>Number(p.prices[k])||Infinity));
     const min=Math.min(...prices);
-    const feats=CAT_FEATURES[c.id]||[(prods.length?`<b>${prods.length}</b> plan${prods.length===1?"":"s"} available`:"Plans coming soon"),...(isFinite(min)?[`From <b>${money(min)}</b>/mo`]:[])];
-    return `<a class="cat-card" href="${esc(catUrl(c))}">${art3d(c,i)}<h3>${esc(c.name)}</h3><p class="c-desc">${esc(c.description||"")}</p>${isFinite(min)?`<p class="c-from">STARTING FROM</p><p class="c-price">${money(min)}<small>/mo</small></p>`:""}<div class="c-div"></div><ul class="c-feats">${feats.map(f=>`<li>${f}</li>`).join("")}</ul><span class="c-more">Learn More →</span></a>`;
+    const feats=(CAT_FEATURES[c.id]||[]).slice(0,4);
+    const num=isFinite(min)?min.toLocaleString("en-IN"):"";
+    return `<a class="cat-card" href="${esc(catUrl(c))}">
+      <div class="c-main">
+        <p class="c-kicker">SERVICE ${String(i+1).padStart(2,"0")}</p>
+        <h3>${esc(c.name)}</h3>
+        <p class="c-desc">${esc(c.description||"")}</p>
+        <ul class="c-feats">${feats.map(f=>`<li>${f}</li>`).join("")}</ul>
+        <div class="c-bottom">
+          ${isFinite(min)?`<p class="c-price"><span>from</span><b>₹${num}</b><small>/mo</small></p>`:""}
+          <span class="c-more">View plans <i aria-hidden="true">→</i></span>
+        </div>
+      </div>
+      <div class="c-art">${art3d(c,i)}</div>
+    </a>`;
   }).join("");
 }
 
@@ -167,6 +179,23 @@ $("#already-copy").onclick=()=>{hide("prompt-modal");show("discord-modal")};
 $("#show-payment").onclick=()=>{hide("discord-modal");show("payment-modal");fetch("/api/config").then(r=>r.json()).then(d=>{$("#upi-line").textContent=d.upiId?"UPI ID: "+d.upiId:"Use the payment QR code above.";if(d.paymentQrVersion)$("#payment-qr-img").src="/media/payment-qr?v="+encodeURIComponent(d.paymentQrVersion)})};
 $("#paid-button").onclick=async()=>{if(!activeOrder)return;try{const r=await fetch(`/api/orders/${activeOrder.id}/paid`,{method:"POST"});const d=await r.json();if(!r.ok)throw Error(d.error);$("#code-result").hidden=false;$("#code-result").innerHTML=`<b>Payment submission code</b><code>${d.verificationCode}</code><button class="btn ghost" id="copy-code">Copy code</button><p class="muted">Give this code to an admin in your Discord Buy Item ticket. The code is not proof that funds have cleared.</p>`;$("#copy-code").onclick=()=>copyText(d.verificationCode);$("#paid-button").disabled=true;$("#paid-button").textContent="CODE GENERATED";}catch(e){toast(e.message)}};
 
+// ---------- Live store facts: numbers in the page copy come from the catalogue, never hardcoded ----------
+function fillFacts(){
+  const all=Object.values(products);
+  const prices=all.flatMap(p=>["monthly","quarterly","yearly"].map(k=>Number(p.prices[k])||Infinity));
+  const min=Math.min(...prices);
+  const mains=categories.filter(c=>!c.parentId);
+  $$("[data-plans]").forEach(el=>el.textContent=all.length);
+  $$("[data-cats]").forEach(el=>el.textContent=mains.length);
+  if(isFinite(min))$$("[data-min]").forEach(el=>el.textContent=money(min));
+  mains.forEach(c=>{
+    const subs=categories.filter(s=>s.parentId===c.id);
+    const prods=all.filter(p=>p.categoryId===c.id||subs.some(s=>s.id===p.categoryId||s.id===p.subcategoryId));
+    const m=Math.min(...prods.flatMap(p=>["monthly","quarterly","yearly"].map(k=>Number(p.prices[k])||Infinity)));
+    $$('[data-min-cat="'+c.id+'"]').forEach(el=>el.textContent=isFinite(m)?money(m)+"/mo":"—");
+  });
+}
+
 // ---------- Config / branding / Discord ----------
 function applyDiscord(url){if(!url)return;$$(".discord-cta").forEach(a=>a.href=url);const d=$("#drawer-discord");if(d)d.href=url}
 async function loadConfig(){try{const d=await fetch("/api/config").then(r=>r.json());config=d;
@@ -176,7 +205,7 @@ async function loadConfig(){try{const d=await fetch("/api/config").then(r=>r.jso
   if(d.logoUrl){["nav-logo","footer-logo"].forEach(id=>{const el=document.getElementById(id);if(el){el.src=d.logoUrl+"?v="+Date.now();el.hidden=false}})}
   if(d.backgroundUrl){document.body.classList.add("has-custom-bg");document.body.style.setProperty("--custom-bg",`url("${d.backgroundUrl}?v=${Date.now()}")`)}
   applyDiscord(d.discordInvite);
-  renderDrawerCats();renderRoute();renderCart();
+  renderDrawerCats();renderRoute();renderCart();fillFacts();
 }catch(e){const target=routeCatId?$("#category-detail"):$("#category-cards");target.innerHTML='<p class="shop-empty" id="shop-loading">Could not load hosting plans. Please refresh to try again.</p>'}finally{window.__xgReady=true;document.dispatchEvent(new Event("xgen:ready"))}}
 
 // ---------- Maintenance Mode: polled live from the database (no redeploy). The server also rejects orders while ON. ----------
